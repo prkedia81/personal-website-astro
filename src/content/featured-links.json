@@ -35,13 +35,13 @@
   {
     "id": "4",
     "category": "Thought Leadership",
-    "title": "AI in Venture Capital",
-    "description": "Insights on the use of AI in early stage venture capital and its impact on the investment process.",
+    "title": "Structural Market Fit in Indian FinTech",
+    "description": "Why good fintech startups fail and average ones become giants.",
     "highlight": "Industry Analysis",
-    "image": "/assets/images/ai-in-vc.webp",
-    "link": "/blog/primer-on-the-use-of-ai-in-early-stage-venture-capital/",
+    "image": "/assets/images/fintech-thesis.jpeg",
+    "link": "/blog/fintech-thesis-2026",
     "isDominant": false,
-    "color": "purple"
+    "color": "red"
   },
   {
     "id": "5",

@@ -42,7 +42,7 @@ const collectionItems = sortedPosts.map((post) => ({
     posts === undefined || posts.length === 0 ? (
       <BlogsEmptyState />
     ) : (
-      <AllBlogs posts={sortedPosts} tags={tags} client:load />
+      <AllBlogs posts={sortedPosts} tags={tags} />
     )
   }
 </Layout>
