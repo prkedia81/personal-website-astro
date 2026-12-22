@@ -38,7 +38,7 @@
     "title": "A.R.T (Advanced Refereeing Technology)",
     "description": "A cost-effective, homegrown goal-line detection system developed in collaboration with the Indian Football Association and Jadavpur University.",
     "highlight": "Press Coverage",
-    "image": "https://res.cloudinary.com/dg24rzjez/image/upload/v1750424547/personal-website/projects/A.R.T./ART_Banner_Large_fpmdos.jpg",
+    "image": "/assets/images/art-strip.jpg",
     "link": "/art",
     "isDominant": false,
     "color": "blue"

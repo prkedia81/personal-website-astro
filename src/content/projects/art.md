@@ -3,8 +3,8 @@ title: Advanced Refereeing Technology
 description: Indigenous Goal Line Technology
 link: /art
 linkUrl: https://dub.sh/art-news-link
-bannerImg: https://res.cloudinary.com/dg24rzjez/image/upload/v1750424547/personal-website/projects/A.R.T./ART_Banner_Large_fpmdos.jpg
-cardImage: https://res.cloudinary.com/dg24rzjez/image/upload/v1750424522/personal-website/projects/A.R.T./ART_Card_airtdo.png
+bannerImg: /assets/images/art-banner.jpg
+cardImage: /assets/images/art-card.jpg
 order: 4
 metaTitle: "A.R.T: low-cost goal-line technology (2024)"
 metaDescription: "A goal-line detection system built with the Indian Football Association and Jadavpur University, for under ₹50 lakhs instead of ₹20–25 crores."
