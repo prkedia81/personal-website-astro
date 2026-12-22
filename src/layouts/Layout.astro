@@ -9,11 +9,16 @@ import { ClientRouter } from "astro:transitions";
 
 export interface Props {
   title?: string;
+  description?: string;
   metaData?: MetaProps;
   isNav?: boolean;
 }
 
-const { title = "Prannay Kedia", isNav = true } = Astro.props as Props;
+const {
+  title = "Prannay Kedia",
+  description = "Entrepreneur building Manuscript AI, AI reviews for non-fiction authors. Consultant at Bain & Company. IIM Calcutta MBA. Writes on consumer AI and fintech.",
+  isNav = true,
+} = Astro.props as Props;
 
 let { metaData } = Astro.props as Props;
 
@@ -23,11 +28,9 @@ const canonicalUrl = new URL(currentPath, Astro.site).href;
 
 if (metaData === undefined) {
   metaData = {
-    title: "Prannay Kedia",
-    description:
-      "Founder of Writee AI (Acquired '23), Bain & Co, IIM Calcutta MBA, and Jadavpur engineer — Prannay Kedia writes and builds at the intersection of product, AI, and finance.",
-    image:
-      "https://res.cloudinary.com/dg24rzjez/image/upload/v1667652495/personal-website/meta-image.svg",
+    title,
+    description,
+    image: "https://prannaykedia.com/og-image.jpg",
     url: canonicalUrl,
   };
 } else {

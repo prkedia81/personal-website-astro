@@ -42,9 +42,11 @@ export default defineConfig({
     },
   },
   output: "server",
+  redirects: { "/llm.txt": "/llms.txt" },
   integrations: [
     tailwind(),
-    sitemap(),
+    // shortcut: lastmod is the build date for every URL; switch to per-page dates if Google starts ignoring it.
+    sitemap({ lastmod: new Date() }),
     prefetch({
       selector: "a[href^='/']",
     }),

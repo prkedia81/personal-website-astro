@@ -2,10 +2,11 @@
 title: FlirtAid
 description: Your Very Own Loveguru - A dating app built for college students
 link: /flirtaid
-linkUrl: https://www.flirtaid.social
 bannerImg: https://res.cloudinary.com/dg24rzjez/image/upload/v1667501321/personal-website/projects/flirtaid/banner.png
 cardImage: https://res.cloudinary.com/dg24rzjez/image/upload/v1667501323/personal-website/projects/flirtaid/flirtaid.png
-order: 3
+order: 6
+metaTitle: "FlirtAid: a dating app for college students (2021–22)"
+metaDescription: "A campus dating app I co-built with two friends. It ran from November 2021 to January 2022 and reached 750+ users."
 ---
 
 It had been a month since my work at Aggregate Terminal had come to a halt. I was looking to try my hand out at something new and have fun in the process. Lockdown 3.0 was in full swing and things were becoming bleaker by the day. It was then that 2 of my friends and I decided that it was high time that our university got its very own dating app. With that thought in mind, we came up with **FlirtAid - Your Very Own Loveguru.**
@@ -68,7 +69,7 @@ For our on-ground marketing efforts, we decided to go guerilla. We offered free 
 
 ## The Impact
 
-FlirtAid ran for **3 months** and it garnered a lot of love and attention from our peers. It saw a total user count of **721** and an average daily usage of **40+** in 1.5 months of use. There were **207 registered users** on the platform and it boasted **3 matches** made.
+FlirtAid ran for **3 months**, from November 2021 to January 2022, and it garnered a lot of love and attention from our peers. It saw **750+ users** and an average daily usage of **40+** in 1.5 months of use, and it boasted **3 matches** made. The app has since shut down.
 
 ![Impact quantified](https://res.cloudinary.com/dg24rzjez/image/upload/v1667499954/personal-website/projects/flirtaid/impact.svg)
 _FlirtAid's Impact across various channels_

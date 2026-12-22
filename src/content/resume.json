@@ -1,27 +1,33 @@
 [
   {
-    "id": "6",
-    "title": "Bain & Company (Received PPO)",
-    "time": "April 2025 - June 2025",
-    "description": "Worked with a leading 2W auto OEM to drive EV growth and boost rural dealership performance in Gujarat."
+    "id": "8",
+    "title": "Bain & Company, Junior Consultant",
+    "time": "July 2026 - Present",
+    "description": "Consultant in Bain's Bengaluru office, after a pre-placement offer from my 2025 summer internship."
   },
   {
-    "id": "5",
+    "id": "7",
     "title": "MBA at IIM Calcutta",
     "time": "2024 to 2026",
     "description": "Completed my MBA with a thesis on 'Structural Market Fit in Indian FinTech' & a newfound love for strategy."
   },
   {
+    "id": "6",
+    "title": "Bain & Company, Summer Associate",
+    "time": "April 2025 - May 2025",
+    "description": "Worked with a leading 2W auto OEM to drive EV growth and boost rural dealership performance in Gujarat. Received a pre-placement offer."
+  },
+  {
     "id": "4",
-    "title": "Writee AI",
+    "title": "Writee AI, Co-founder",
     "time": "Feb 2022 - Jul 2023",
-    "description": "Lead Writee AI as it's Co-founder. Actively worked on product development, legal compliances and finding product-market fit. Got acquired resulting in 10-fold returns for the founders."
+    "description": "Co-founded Writee AI and led product development, legal compliance and the search for product-market fit. Writee drew 2,500+ sign-ups from 120+ countries, and a US company acquired it in 2023, a 10x return for the founders."
   },
   {
     "id": "3",
-    "title": "Chemical Engineering at Jadavpur University",
+    "title": "B.E. Chemical Engineering, Jadavpur University",
     "time": "2020 to 2024",
-    "description": "Pursuing my Bachelors in Chemical Engineering. Have participated in multiple activities throughout college, which includes leading JU's E-Cell, organising my department's 100 year anniversary celebration and facilitating the set-up of JU's own incubation centre."
+    "description": "Completed my Bachelor of Engineering in Chemical Engineering. Led JU's E-Cell, organised my department's 100-year anniversary celebration and helped launch JU's own incubation centre, which incubated 4 startups."
   },
   {
     "id": "2",
@@ -35,4 +41,4 @@
     "time": "Dec 2022 - Dec 2022",
     "description": "Completed intensive vocational training program at Bokaro Steel Plant, acquiring comprehensive knowledge and practical skills in steel production processes, machinery operation, and quality control measures."
   }
-] 
+]

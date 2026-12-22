@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Manuscript AI",
+    "time": "2024 - Present",
+    "description": "An AI review service for non-fiction authors: a chapter-by-chapter manuscript report for $19, with a $349 human review above it. 250+ manuscripts analysed for authors in 20+ countries.",
+    "link": "/manuscript-ai/"
+  },
+  {
+    "title": "Ekatra",
+    "time": "2025 - 2026",
+    "description": "An AI-native family office for India's mass-affluent households.",
+    "link": "https://www.joinekatra.com"
+  },
+  {
+    "title": "Notion Blogs",
+    "time": "2024 - Present",
+    "description": "An open-source npm package that turns a Notion workspace into a fast, SEO-friendly blog. It powers the blog on this site.",
+    "link": "https://github.com/prkedia81/notion-blog"
+  },
+  {
+    "title": "JUFinance",
+    "time": "2024",
+    "description": "An open-source Python package for Indian stock-market data, built with Sparsh Gupta and published on PyPI.",
+    "link": "https://github.com/prkedia81/jufinance"
+  }
+]

@@ -1,0 +1,32 @@
+# Prannay Kedia
+
+> Entrepreneur in Bengaluru, India. Founder of Manuscript AI, an AI review service for non-fiction manuscripts. Junior Consultant at Bain & Company since July 2026. Co-founded Writee AI (2022-23), an AI writing tool launched before ChatGPT and acquired by a US company in 2023. MBA, IIM Calcutta (2026). B.E. Chemical Engineering, Jadavpur University (2024).
+
+Last updated: 22 December 2026. The most complete, current profile is the About page below.
+
+## Profile
+- [About Prannay Kedia](https://prannaykedia.com/about-me/): current roles, ventures, work and education, with dates
+
+## Ventures and projects
+- [Manuscript AI](https://prannaykedia.com/manuscript-ai/): $19 AI review of non-fiction manuscripts, with a $349 human review above it; live and paid since 2024; 250+ manuscripts analysed for authors in 20+ countries
+- [Writee AI](https://prannaykedia.com/writee-ai/): AI writing tool, 2022-23, 2,500+ sign-ups from 120+ countries, acquired by a US company in 2023
+- [Notion Blogs](https://github.com/prkedia81/notion-blog): open-source npm package that turns a Notion workspace into a blog; it powers this site's blog
+- [JUFinance](https://github.com/prkedia81/jufinance): open-source Python package for Indian stock-market data
+- [Ekatra](https://www.joinekatra.com): AI-native family office for India's mass-affluent households, 2025-26
+- [ART](https://prannaykedia.com/art/): low-cost goal-line technology built with the Indian Football Association and Jadavpur University, 2024
+
+## Writing
+- [A Structural Thesis on Indian FinTech in 2026](https://prannaykedia.com/blog/fintech-thesis-2026/): a framework for judging which Indian fintech businesses compound
+- [Primer on the use of AI in Early-Stage Venture Capital](https://prannaykedia.com/blog/primer-on-the-use-of-ai-in-early-stage-venture-capital/): where AI fits in sourcing and diligence
+- [How I built the fastest no-code blog on the internet](https://prannaykedia.com/blog/how-i-built-the-fastest-blog-on-internet/): the architecture behind Notion Blogs
+
+## Profiles
+- [LinkedIn](https://www.linkedin.com/in/prannay-kedia/)
+- [GitHub](https://github.com/prkedia81)
+- [X](https://x.com/prannaykedia)
+- [Manuscript AI founder page](https://www.manuscriptai.co/about-founder)
+
+## Optional
+- [All writing](https://prannaykedia.com/blogs/)
+- [Full text of the profile and key pages](https://prannaykedia.com/llms-full.txt)
+- Contact: hi@prannaykedia.com

@@ -4,7 +4,6 @@ import Connect from "../components/Connect.astro";
 import Newsletter from "../components/Newsletter.tsx";
 import LogoCloud from "../components/LogoCloud.astro";
 import FeaturedLinks from "../components/FeaturedLinks.astro";
-import WebSiteSchema from "../components/WebSiteSchema.astro";
 import WebPageSchema from "../components/WebPageSchema.astro";
 import { Image } from "astro:assets";
 import helloImage from "../assets/images/homepage-hello.svg";
@@ -21,11 +20,10 @@ const aboutData = await getCollection("about");
 const about = aboutData[0].data;
 ---
 
-<Layout title="Prannay Kedia">
-  <WebSiteSchema description="Personal website of Prannay Kedia - Entrepreneur, Ex-Founder of Writee AI, Ex-Bain & Co, IIM Calcutta" />
+<Layout title="Prannay Kedia, entrepreneur and founder of Manuscript AI">
   <WebPageSchema
-    title="Prannay Kedia"
-    description={about.shortBio || "Entrepreneur, Ex-Founder of Writee AI, Ex-Bain & Co, IIM Calcutta"}
+    title="Prannay Kedia, entrepreneur and founder of Manuscript AI"
+    description="Entrepreneur building Manuscript AI, AI reviews for non-fiction authors. Consultant at Bain & Company. IIM Calcutta MBA. Writes on consumer AI and fintech."
     url={homepageUrl}
   />
 
@@ -87,6 +85,7 @@ const about = aboutData[0].data;
             <a
               href="https://www.linkedin.com/in/prannay-kedia/"
               target="_blank"
+              aria-label="LinkedIn"
               class="bg-gray-200 p-3 rounded-full h-10 w-10 flex items-center hover:bg-indigo-700 hover:text-white">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -103,8 +102,9 @@ const about = aboutData[0].data;
               </svg>
             </a>
             <a
-              href="https://twitter.com/kediaprannay/"
+              href="https://x.com/prannaykedia"
               target="_blank"
+              aria-label="X"
               class="bg-gray-200 p-3 rounded-full h-10 w-10 flex items-center hover:bg-indigo-700 hover:text-white">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -121,20 +121,16 @@ const about = aboutData[0].data;
               </svg>
             </a>
             <a
-              href="https://www.prannaykedia.com"
+              href="https://github.com/prkedia81"
+              target="_blank"
+              aria-label="GitHub"
               class="bg-gray-200 p-3 rounded-full h-10 w-10 flex items-center hover:bg-indigo-700 hover:text-white">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke-width="1.5"
-                stroke="currentColor"
+                viewBox="-3 -3 30 30"
+                fill="currentColor"
                 class="h-8 w-8">
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"
-                ></path>
+                <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"></path>
               </svg>
             </a>
           </div>
@@ -179,7 +175,7 @@ const about = aboutData[0].data;
   <section
     class="about-me lg:px-24 md:px-16 px-6 mt-16 sm:mt-20 md:mt-24 flex flex-col md:flex-row gap-6 sm:gap-8 md:gap-12 lg:gap-16 items-center">
     <div class="whitespace-nowrap font-bold text-4xl">
-      <p>About Me</p>
+      <h2>About Me</h2>
     </div>
     <div
       class="line border-t md:border-t-0 md:border-l border-black w-32 md:h-40"

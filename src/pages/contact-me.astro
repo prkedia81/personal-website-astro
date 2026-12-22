@@ -11,10 +11,10 @@ const siteUrl = "https://prannaykedia.com";
 const contactUrl = new URL(Astro.url.pathname, siteUrl).href;
 ---
 
-<Layout title="Contact Me | Prannay Kedia">
+<Layout title="Contact Me | Prannay Kedia" description="Want to talk? Send me a message and I'll get back to you within 2 days.">
   <ContactPageSchema
     title="Contact Me | Prannay Kedia"
-    description="Want to talk? Send me a message and I'll get back to you in 2 day's time"
+    description="Want to talk? Send me a message and I'll get back to you within 2 days."
     url={contactUrl}
   />
 
@@ -23,7 +23,7 @@ const contactUrl = new URL(Astro.url.pathname, siteUrl).href;
   </PageHeading>
   <div class="text-center">
     <p class="mt-4 text-lg font-normal leading-6 text-gray-500"
-      >Want to talk? Send me a message and I'll get back to you in 2 day's time</p
+      >Want to talk? Send me a message and I'll get back to you in 2 days</p
     >
   </div>
 

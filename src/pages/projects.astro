@@ -52,16 +52,18 @@ sortedProjects.push(...additionalProjects);
 // Prepare items for CollectionPage schema
 const collectionItems = sortedProjects.map((project) => ({
   name: project.data.title,
-  url: project.data.linkUrl || `${siteUrl}${project.data.link}`,
+  url: new URL(project.data.link, siteUrl).href,
   description: project.data.description,
   image: project.data.bannerImg || project.data.cardImage,
 }));
 ---
 
-<Layout title="Projects | Prannay Kedia">
+<Layout
+  title="Projects | Prannay Kedia"
+  description="Things I've built: Manuscript AI, Notion Blogs, JUFinance, A.R.T goal-line technology and earlier student projects.">
   <CollectionPageSchema
     title="Projects | Prannay Kedia"
-    description="Selected projects by Prannay Kedia"
+    description="Things I've built: Manuscript AI, Notion Blogs, JUFinance, A.R.T goal-line technology and earlier student projects."
     url={`${siteUrl}/projects`}
     items={collectionItems}
   />

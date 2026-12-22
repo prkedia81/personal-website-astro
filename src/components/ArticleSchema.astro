@@ -21,17 +21,8 @@ const articleSchema = {
   ...(image && { image }),
   ...(datePublished && { datePublished: new Date(datePublished).toISOString() }),
   ...(dateModified && { dateModified: new Date(dateModified).toISOString() }),
-  author: {
-    "@type": "Person",
-    name: "Prannay Kedia",
-    email: "prannaykedia1@gmail.com",
-    url: siteUrl,
-  },
-  publisher: {
-    "@type": "Person",
-    name: "Prannay Kedia",
-    url: siteUrl,
-  },
+  author: { "@type": "Person", "@id": `${siteUrl}/#person`, name: "Prannay Kedia", url: `${siteUrl}/` },
+  publisher: { "@id": `${siteUrl}/#person` },
 };
 ---
 

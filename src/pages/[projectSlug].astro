@@ -8,7 +8,8 @@ export const prerender = true;
 // Generate static paths for all projects
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
-  return projects.map((project) => ({
+  // Projects that link off-site (e.g. GitHub) only get a card, not a page.
+  return projects.filter((project) => project.data.link.startsWith("/")).map((project) => ({
     params: { projectSlug: project.id },
     props: { project },
   }));
@@ -27,10 +28,12 @@ const banner: Banner = {
 };
 ---
 
-<Layout title={`${project.data.title} | Prannay Kedia`}>
+<Layout
+  title={project.data.metaTitle ?? `${project.data.title} | Prannay Kedia`}
+  description={project.data.metaDescription ?? project.data.description}>
   <ArticleSchema
     title={project.data.title}
-    description={project.data.description}
+    description={project.data.metaDescription ?? project.data.description}
     url={projectUrl}
     image={project.data.bannerImg || project.data.cardImage}
   />

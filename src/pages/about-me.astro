@@ -2,10 +2,10 @@
 import Layout from "../layouts/Layout.astro";
 import PageHeading from "../components/PageHeading.astro";
 import ResumePoint from "../components/ResumePoint.astro";
-import WebPageSchema from "../components/WebPageSchema.astro";
 import { Image } from "astro:assets";
 import myImage from "../assets/images/me-pic.jpg";
 import { getCollection } from "astro:content";
+import ongoingProjects from "../content/ongoing-projects.json";
 
 export const prerender = true;
 
@@ -15,14 +15,26 @@ const aboutUrl = new URL(Astro.url.pathname, siteUrl).href;
 const resumePoints = await getCollection("resume");
 const aboutData = await getCollection("about");
 const about = aboutData[0].data;
+
+const sections = [
+  { heading: "My Resume", subheading: "at a glance", points: resumePoints.map((p) => p.data) },
+  { heading: "Ongoing Projects", subheading: "building now", points: ongoingProjects },
+];
+
+const profilePageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: aboutUrl,
+  name: "About Prannay Kedia",
+  dateModified: "2026-12-22",
+  mainEntity: { "@id": "https://prannaykedia.com/#person" },
+};
 ---
 
-<Layout title="About Me | Prannay Kedia">
-  <WebPageSchema
-    title="About Me | Prannay Kedia"
-    description={about.shortAbout?.split("\n\n")[0] || about.longBio?.split("\n\n")[0] || "About Prannay Kedia"}
-    url={aboutUrl}
-  />
+<Layout
+  title="About Prannay Kedia: ventures, work and writing"
+  description="Founder of Manuscript AI, co-founder of Writee AI (2022–23), consultant at Bain & Company since July 2026. IIM Calcutta MBA, Jadavpur engineer.">
+  <script type="application/ld+json" set:html={JSON.stringify(profilePageSchema)} />
 
   <PageHeading>
     <h1>About Me</h1>
@@ -51,34 +63,39 @@ const about = aboutData[0].data;
       </div>
     </div>
 
-    <div class="pt-12 px-12">
-      <div class="day-1 container max-w-5xl md:px-4 pt-12 mx-auto">
-        <div class="grid md:gap-28 md:mx-4 grid-cols-1 md:grid-cols-5">
-          <div class="md:col-span-2">
-            <div
-              class="text-center sm:text-left mb-14 before:block before:w-24 before:h-3 before:mb-5 before:rounded-md before:mx-auto sm:before:mx-0 before:bg-indigo-400">
-              <h3 class="text-3xl font-semibold">My Resume</h3>
-              <span class="text-sm font-bold tracking-wider uppercase"
-                >at a glance</span
-              >
-            </div>
-          </div>
-          <div class="relative md:px-4 space-y-6 md:col-span-3">
-            <div
-              class="col-span-12 space-y-12 relative px-4 sm:col-span-8 sm:space-y-8 sm:before:absolute sm:before:top-2 sm:before:bottom-0 sm:before:w-0.5 sm:before:-left-3 before:bg-gray-700">
-              {
-                resumePoints.map((point) => (
-                  <ResumePoint
-                    title={point.data.title}
-                    time={point.data.time}
-                    description={point.data.description}
-                  />
-                ))
-              }
+    {
+      sections.map((section) => (
+        <div class="pt-12 px-12">
+          <div class="day-1 container max-w-5xl md:px-4 pt-12 mx-auto">
+            <div class="grid md:gap-28 md:mx-4 grid-cols-1 md:grid-cols-5">
+              <div class="md:col-span-2">
+                <div
+                  class="text-center sm:text-left mb-14 before:block before:w-24 before:h-3 before:mb-5 before:rounded-md before:mx-auto sm:before:mx-0 before:bg-indigo-400">
+                  <h2 class="text-3xl font-semibold">{section.heading}</h2>
+                  <span class="text-sm font-bold tracking-wider uppercase"
+                    >{section.subheading}</span
+                  >
+                </div>
+              </div>
+              <div class="relative md:px-4 space-y-6 md:col-span-3">
+                <div
+                  class="col-span-12 space-y-12 relative px-4 sm:col-span-8 sm:space-y-8 sm:before:absolute sm:before:top-2 sm:before:bottom-0 sm:before:w-0.5 sm:before:-left-3 before:bg-gray-700">
+                  {
+                    section.points.map((point) => (
+                      <ResumePoint
+                        title={point.title}
+                        time={point.time}
+                        description={point.description}
+                        link={"link" in point ? point.link : undefined}
+                      />
+                    ))
+                  }
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      ))
+    }
   </main>
 </Layout>

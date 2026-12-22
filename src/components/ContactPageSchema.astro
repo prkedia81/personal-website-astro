@@ -15,12 +15,7 @@ const contactPageSchema = {
   name: title,
   ...(description && { description }),
   url,
-  mainEntity: {
-    "@type": "Person",
-    name: "Prannay Kedia",
-    email: "prannaykedia1@gmail.com",
-    url: siteUrl,
-  },
+  mainEntity: { "@id": `${siteUrl}/#person` },
 };
 ---
 

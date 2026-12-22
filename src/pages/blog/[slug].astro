@@ -7,7 +7,7 @@ import type { MetaProps } from "../../components/MetaTags.astro";
 import { Image } from "astro-preload/components";
 import BlogContent from "../../components/BlogContent.astro";
 import { getCollection, type CollectionEntry } from "astro:content";
-import { getBlogById } from "../../services/notion";
+import { getBlogById, hostedCover } from "../../services/notion";
 import BlogPostingSchema from "../../components/BlogPostingSchema.astro";
 
 export const prerender = true;
@@ -25,6 +25,8 @@ export async function getStaticPaths() {
       if (fullPost === null) {
         return undefined;
       }
+      const image =
+        hostedCover(fullPost.coverImage[0]) ?? "https://prannaykedia.com/og-image.jpg";
       return {
         params: {
           slug: post.data.slug,
@@ -35,9 +37,15 @@ export async function getStaticPaths() {
             title: fullPost.title,
             // TODO: Change this to the first 100 words of the blog post
             description: fullPost.seoDescription,
-            // TODO: Fix this
-            image: fullPost.coverImage[0],
+            image,
             url: "https://prannaykedia.com/blog/" + fullPost.slug,
+            type: "article",
+            publishedTime: new Date(
+              fullPost.publishedDate || fullPost.createdDate
+            ).toISOString(),
+            modifiedTime: new Date(
+              fullPost.lastEditedDate || fullPost.publishedDate || fullPost.createdDate
+            ).toISOString(),
           },
         },
       };
@@ -58,7 +66,7 @@ if (post.content === undefined) {
 ---
 
 <Layout title={post.title} metaData={meta}>
-  <BlogPostingSchema post={post} />
+  <BlogPostingSchema post={post} image={meta.image} />
 
   <section
     id="blog-header"

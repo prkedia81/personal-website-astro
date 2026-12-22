@@ -1,105 +1,60 @@
 ---
-import { getCollection } from "astro:content";
-import resumeData from "../content/resume.json";
-
-// Get about data
-const aboutData = await getCollection("about");
-const about = aboutData[0]?.data;
-
-// Site URL from config
-const siteUrl = "https://prannaykedia.com";
-
-// Extract education from resume
-const education = resumeData.filter(
-  (item) =>
-    item.title.includes("MBA") ||
-    item.title.includes("University") ||
-    item.title.includes("Engineering")
-);
-
-// Extract work experience (excluding education)
-const workExperience = resumeData.filter(
-  (item) =>
-    !item.title.includes("MBA") &&
-    !item.title.includes("University") &&
-    !item.title.includes("Engineering") &&
-    !item.title.includes("Bokaro Steel Plant") // Exclude training programs
-);
-
-// Parse education details
-const iimCalcutta = education.find((e) => e.title.includes("IIM Calcutta"));
-const jadavpurUniversity = education.find((e) =>
-  e.title.includes("Jadavpur University")
-);
-
-// Skills extracted from bio
-const skills = [
-  "Full Stack Development",
-  "Finance",
-  "Product Management",
-  "Entrepreneurship",
-  "AI",
-  "Business Strategy",
-];
-
-// Social profiles
-const socialProfiles = [
-  "https://www.linkedin.com/in/prannay-kedia/",
-  "https://twitter.com/kediaprannay/",
-  "https://www.prannaykedia.com",
-];
-
-// Construct Person schema
-const personSchema = {
+// Site-wide identity graph. Other schemas point at the Person through its @id.
+const schema = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Prannay Kedia",
-  jobTitle: "Entrepreneur",
-  description:
-    about?.shortAbout?.split("\n\n")[0] ||
-    about?.longBio?.split("\n\n")[0] ||
-    "Entrepreneur, Ex-Founder of Writee AI, Ex-Bain & Co, IIM Calcutta",
-  url: siteUrl,
-  image:
-    "https://res.cloudinary.com/dg24rzjez/image/upload/v1667652495/personal-website/meta-image.svg",
-  email: "prannaykedia1@gmail.com",
-  sameAs: socialProfiles,
-  alumniOf: [
-    ...(iimCalcutta
-      ? [
-          {
-            "@type": "EducationalOrganization",
-            name: "Indian Institute of Management Calcutta",
-            alternateName: "IIM Calcutta",
-            description: iimCalcutta.description,
-          },
-        ]
-      : []),
-    ...(jadavpurUniversity
-      ? [
-          {
-            "@type": "EducationalOrganization",
-            name: "Jadavpur University",
-            description: jadavpurUniversity.description,
-          },
-        ]
-      : []),
-  ],
-  knowsAbout: skills,
-  worksFor: workExperience.map((work) => {
-    const orgName = work.title.replace(/\s*\(.*?\)\s*/g, "").trim();
-    return {
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://prannaykedia.com/#person",
+      name: "Prannay Kedia",
+      url: "https://prannaykedia.com/",
+      image: "https://prannaykedia.com/prannay-kedia.jpg",
+      description:
+        "Entrepreneur in Bengaluru. Founder of Manuscript AI and Junior Consultant at Bain & Company.",
+      jobTitle: "Junior Consultant",
+      worksFor: {
+        "@type": "Organization",
+        name: "Bain & Company",
+        url: "https://www.bain.com/",
+      },
+      alumniOf: [
+        {
+          "@type": "CollegeOrUniversity",
+          name: "Indian Institute of Management Calcutta",
+        },
+        { "@type": "CollegeOrUniversity", name: "Jadavpur University" },
+      ],
+      homeLocation: { "@type": "Place", name: "Bengaluru, India" },
+      knowsAbout: [
+        "Consumer AI",
+        "Indian fintech",
+        "Product building",
+        "Go-to-market",
+      ],
+      sameAs: [
+        "https://www.linkedin.com/in/prannay-kedia/",
+        "https://github.com/prkedia81",
+        "https://x.com/prannaykedia",
+        "https://www.producthunt.com/@prannay_kedia",
+        "https://www.manuscriptai.co/about-founder",
+      ],
+    },
+    {
       "@type": "Organization",
-      name: orgName,
-      description: work.description,
-    };
-  }),
-  contactPoint: {
-    "@type": "ContactPoint",
-    email: "prannaykedia1@gmail.com",
-    contactType: "Personal",
-  },
+      "@id": "https://www.manuscriptai.co/#organization",
+      name: "Manuscript AI",
+      url: "https://www.manuscriptai.co/",
+      founder: { "@id": "https://prannaykedia.com/#person" },
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://prannaykedia.com/#website",
+      url: "https://prannaykedia.com/",
+      name: "Prannay Kedia",
+      publisher: { "@id": "https://prannaykedia.com/#person" },
+    },
+  ],
 };
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

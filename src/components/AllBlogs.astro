@@ -48,9 +48,8 @@ const formatDate = (dateString: string) => {
         <div
           id="empty-state"
           class="text-center py-12 lg:px-24 md:px-16 px-6 hidden">
-          <p class="text-gray-500 text-lg">
-            No blog posts found for the selected tag.
-          </p>
+          {/* Message lives in CSS so crawlers don't read it as page text. */}
+          <p class="text-gray-500 text-lg before:content-['No_blog_posts_found_for_the_selected_tag.']" />
           <button
             id="show-all-btn"
             class="mt-4 px-6 py-2 bg-gray-900 text-white rounded-full text-sm font-medium hover:bg-gray-800 transition-colors duration-200">
@@ -125,8 +124,7 @@ const formatDate = (dateString: string) => {
                 data-date={formatDate(
                   post.data.publishedDate || post.data.createdDate || "1/1/2023"
                 )}
-                data-description={post.data.seoDescription || ""}
-                data-image={post.data.coverImage?.[0] || ""}>
+                data-description={post.data.seoDescription || ""}>
                 <BlogCard
                   slug={post.data.slug + "/"}
                   image={post.data.coverImage?.[0]}
@@ -183,7 +181,8 @@ const formatDate = (dateString: string) => {
         title: card.getAttribute("data-title"),
         date: card.getAttribute("data-date"),
         description: card.getAttribute("data-description"),
-        image: card.getAttribute("data-image"),
+        // The rendered src is the copy saved at build; the raw Notion link expires.
+        image: card.querySelector("img")?.getAttribute("src") || "",
         tags: card.getAttribute("data-tags")?.split(",") || [],
       })),
     ];

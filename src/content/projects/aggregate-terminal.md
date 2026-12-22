@@ -2,17 +2,20 @@
 title: Aggregate Terminal
 description: A one-stop platform for all things investments
 link: /aggregate-terminal
-linkUrl: https://aterm.prannaykedia.com
 bannerImg: https://res.cloudinary.com/dg24rzjez/image/upload/v1667498943/personal-website/projects/aggregate-terminal/aggterm-banner.svg
 cardImage: https://res.cloudinary.com/dg24rzjez/image/upload/v1667497921/personal-website/projects/aggregate-terminal/aggregate-terminal.svg
-order: 2
+order: 5
+metaTitle: "Aggregate Terminal: an investment research platform (2021)"
+metaDescription: "A student project I led in 2021: one platform for Indian market data, portfolio tracking and fund analysis. It stopped in 2021."
 ---
 
-What started as an idea for a B-Plan competition turned into my first full fledged project. Aggregate Terminal was my introduction to the world of building which eventually led me to my start-up - Writee AI.
+What started as an idea for a B-Plan competition turned into my first full-fledged project. Aggregate Terminal was my introduction to the world of building which eventually led me to my start-up - Writee AI.
+
+Aggregate Terminal was a student project. We stopped working on it in 2021, and the prototype is no longer online.
 
 ## Problem Statement
 
-India is the home to the biggest stock exchange in the world (Bombay Stock Exchange) with 5,400+ companies listed as on September'21. Yet, the country lacks an accurate and affordable source of market data. While US softwares like Bloomberg Terminal and YCharts are available to Indians, exchange rates inflate the price of an already expensive software. API providers like Alpha Vantage, IEX Cloud and Polygon provide excellent data for the US Market, but their coverage of the Indian markets are subpar at best. It is ironic that in the information age, reliable data is either scarce or very expensive.
+India is the home to the biggest stock exchange in the world (Bombay Stock Exchange) with 5,400+ companies listed as on September'21. Yet, the country lacks an accurate and affordable source of market data. While US software like Bloomberg Terminal and YCharts are available to Indians, exchange rates inflate the price of an already expensive software. API providers like Alpha Vantage, IEX Cloud and Polygon provide excellent data for the US Market, but their coverage of the Indian markets are subpar at best. It is ironic that in the information age, reliable data is either scarce or very expensive.
 
 With Indian investment analysis portals, you can barely visualise the trend in revenues for a company let alone any other complex processes. This must change since the world's next superpower cannot rely on exorbitantly priced foreign portals for its internal data.
 
@@ -22,8 +25,8 @@ Aggregate Terminal was conceptualised to be the one-stop platform for all things
 
 1. **Access to raw data via APIs and Excel Sheets:** To own your data and run processes as you see fit
 2. **Portfolio Tracker:** To be on top of all changes happening to your portfolio at any given time
-3. **Stock Aggregated:** One-page to know everything about the stock - [Check it out here](https://aterm.prannaykedia.com/stocks/ticker/PIDILITIND.NS)
-4. **Equity Visualisation:** Get the freedom to visualise any metric of your choice - [Check it out here](https://aterm.prannaykedia.com/stocks/fundamental-charts)
+3. **Stock Aggregated:** One-page to know everything about the stock
+4. **Equity Visualisation:** Get the freedom to visualise any metric of your choice
 5. **Mutual Fund Analysis:** The most in-depth analysis of Mutual Funds with more than 22 factors taken into account
 
 And the list goes on.....
@@ -51,7 +54,7 @@ There were 2 main factors which convinced us to pursue this idea:
 
 2. [**Financialisation of Indian Savings:**](https://www.bajajfinservmarkets.in/discover/journals/blogs/investment/the-financialisation-of-indian-savings-explained/) RBI has pointed out that only 5% of India's household wealth is in financial assets. This comes out to about $500 billion. RBI has opined that this is unsustainable. This 5% figure is going to increase. But by how much? If we assume a 1 percentage point increase per year, in 10 years the financial market would have trebled. With more people investing their money, they will need brokers, PMS services, direct indexing options, and a robust research terminal.
 
-This fit the initial criterias for a good business idea - it was a problem I experienced personally and the market for the product was growing. But what went wrong then?
+This fit the initial criteria for a good business idea - it was a problem I experienced personally and the market for the product was growing. But what went wrong then?
 
 ## Not a sustainable model
 

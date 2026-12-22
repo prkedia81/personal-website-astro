@@ -4,4 +4,4 @@ Allow: /
 Sitemap: https://prannaykedia.com/sitemap-index.xml
 
 # LLM-friendly content
-# For AI assistants and LLMs, see: https://prannaykedia.com/llm.txt
+# For AI assistants and LLMs, see: https://prannaykedia.com/llms.txt

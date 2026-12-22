@@ -30,6 +30,8 @@ const projects = defineCollection({
     bannerImg: z.string(),
     cardImage: z.string(),
     order: z.number().optional(),
+    metaTitle: z.string().optional(),
+    metaDescription: z.string().optional(),
   }),
 });
 

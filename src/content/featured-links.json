@@ -2,16 +2,38 @@
   {
     "id": "1",
     "category": "Entrepreneurship",
-    "title": "Writee AI",
-    "description": "My entrepreneurial venture focused on developing innovative AI-powered writing tools for content creators and businesses during the pre-ChatGPT Era, revolutionizing content creation.",
-    "highlight": "Top 5 Product of Day",
-    "image": "https://res.cloudinary.com/dg24rzjez/image/upload/v1667590043/personal-website/writee/writee-banner.svg",
-    "link": "/writee-ai",
+    "title": "Manuscript AI",
+    "description": "My AI review service for non-fiction authors: a chapter-by-chapter manuscript report for $19. It has analysed 250+ manuscripts for authors in 20+ countries.",
+    "highlight": "Live & Paid",
+    "image": "/assets/images/manuscript-ai-strip.jpg",
+    "link": "/manuscript-ai/",
     "isDominant": true,
     "color": "indigo"
   },
   {
-    "id": "2", 
+    "id": "2",
+    "category": "Entrepreneurship",
+    "title": "Writee AI",
+    "description": "My first startup: an AI writing tool launched in the pre-ChatGPT era, used in 120+ countries and acquired by a US company in 2023.",
+    "highlight": "Top 5 Product of Day",
+    "image": "https://res.cloudinary.com/dg24rzjez/image/upload/v1667590043/personal-website/writee/writee-banner.svg",
+    "link": "/writee-ai",
+    "isDominant": false,
+    "color": "purple"
+  },
+  {
+    "id": "3",
+    "category": "Open Source",
+    "title": "JUFinance",
+    "description": "An open-source Python package for Indian stock-market data, built with Sparsh Gupta and published on PyPI.",
+    "highlight": "PyPI Package",
+    "image": "/assets/images/jufinance-strip.jpg",
+    "link": "https://github.com/prkedia81/jufinance",
+    "isDominant": false,
+    "color": "green"
+  },
+  {
+    "id": "4",
     "category": "Projects",
     "title": "A.R.T (Advanced Refereeing Technology)",
     "description": "A cost-effective, homegrown goal-line detection system developed in collaboration with the Indian Football Association and Jadavpur University.",
@@ -22,36 +44,14 @@
     "color": "blue"
   },
   {
-    "id": "3",
-    "category": "Technology",
-    "title": "Stablecoin Primer in 2025",
-    "description": "A deep dive into stablecoins - how they work, why they matter, & whether they're becoming the new backbone of finance.",
-    "highlight": "Industry Analysis",
-    "image": "/assets/images/bitcoin.jpg", 
-    "link": "/blog/stablecoin-primer-in-2025/",
-    "isDominant": false,
-    "color": "green"
-  },
-  {
-    "id": "4",
+    "id": "5",
     "category": "Thought Leadership",
-    "title": "Structural Market Fit in Indian FinTech",
+    "title": "A Structural Thesis on Indian FinTech",
     "description": "Why good fintech startups fail and average ones become giants.",
     "highlight": "Industry Analysis",
     "image": "/assets/images/fintech-thesis.jpeg",
     "link": "/blog/fintech-thesis-2026",
     "isDominant": false,
     "color": "red"
-  },
-  {
-    "id": "5",
-    "category": "Experience",
-    "title": "BSE's Market Share Growth",
-    "description": "The story of my internship at BSE where I helped grow BSE's market share in the common stock segment by around 10%",
-    "highlight": "Reflections",
-    "image": "/assets/images/bse.webp",
-    "link": "/blog/how-i-grew-bse-market-share-by-10-points/",
-    "isDominant": false,
-    "color": "orange"
   }
 ]
