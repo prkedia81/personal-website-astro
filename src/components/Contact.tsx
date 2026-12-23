@@ -5,17 +5,20 @@ import axios from "axios";
 function Contact() {
   const [modalOpen, setModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
 
     const formData = new FormData(e.target as HTMLFormElement);
     setLoading(true);
+    setFailed(false);
 
-    const response = await axios.post("/api/contact", formData);
-
-    if (response.status === 200) {
+    try {
+      await axios.post("/api/contact", formData);
       setModalOpen(true);
+    } catch {
+      setFailed(true);
     }
     setLoading(false);
   }
@@ -195,6 +198,14 @@ function Contact() {
                     "Let's Talk"
                   )}
                 </button>
+                {failed && (
+                  <p role="alert" className="mt-3 text-center text-sm text-red-700">
+                    Your message didn't go through. Please try again, or email me at{" "}
+                    <a href="mailto:hi@prannaykedia.com" className="underline">
+                      hi@prannaykedia.com
+                    </a>
+                  </p>
+                )}
               </div>
             </form>
           </div>

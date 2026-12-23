@@ -11,28 +11,27 @@ export async function POST(request: Request) {
   const data = await request.formData();
   console.log("HERE");
 
-  try {
-    const firstName = data.get("first_name") as string;
-    const lastName = data.get("last_name") as string;
-    const email = data.get("email") as string;
-    const company = data.get("company") as string;
-    const phoneNumber = data.get("phone_number") as string;
-    const message = data.get("message") as string;
+  const firstName = data.get("first_name") as string;
+  const lastName = data.get("last_name") as string;
+  const email = data.get("email") as string;
+  const company = data.get("company") as string;
+  const phoneNumber = data.get("phone_number") as string;
+  const message = data.get("message") as string;
 
-    // Send Email
-    const name = firstName + " " + lastName;
-    const toMail = "prannaykedia1@gmail.com";
-    const fromEmail = email || "prannaykedia4@gmail.com";
-    await sendMail(
+  const name = firstName + " " + lastName;
+  const toMail = "prannaykedia1@gmail.com";
+  const fromEmail = email || "prannaykedia4@gmail.com";
+
+  // Both always run, so the sheet still has the message when the email fails.
+  const [mail, row] = await Promise.allSettled([
+    sendMail(
       name,
       fromEmail,
       toMail,
       name + " reached out to you through your website",
       message
-    );
-
-    // Add data to sheet
-    await addRowToSheet(
+    ),
+    addRowToSheet(
       {
         name,
         email,
@@ -42,14 +41,16 @@ export async function POST(request: Request) {
         type: "ContactForm",
       },
       "contact-me"
-    );
+    ),
+  ]);
 
-    console.log(name, email, message);
-  } catch (error) {
-    if (error instanceof Error) {
-      console.error(error.message);
-    }
+  if (row.status === "rejected") console.error("Sheet:", String(row.reason));
+  if (mail.status === "rejected") {
+    console.error("Email:", String(mail.reason));
+    return new Response(JSON.stringify({ message: "Message not sent" }), { status: 500 });
   }
+
+  console.log(name, email, message);
 
   return new Response(
     JSON.stringify({
