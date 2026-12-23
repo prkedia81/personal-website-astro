@@ -1,0 +1,19 @@
+---
+interface Props {
+  heading: string;
+  subheading?: string;
+}
+
+const { heading, subheading } = Astro.props as Props;
+---
+
+<div
+  class="text-center sm:text-left mb-14 before:block before:w-24 before:h-3 before:mb-5 before:rounded-md before:mx-auto sm:before:mx-0 before:bg-indigo-400">
+  <h2 class="text-3xl font-semibold text-balance">{heading}</h2>
+  {
+    subheading && (
+      <span class="text-sm font-bold tracking-wider uppercase">{subheading}</span>
+    )
+  }
+  <slot />
+</div>

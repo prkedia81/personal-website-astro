@@ -1,0 +1,47 @@
+---
+interface Props {
+  points: { title: string; time: string; text: string }[];
+}
+
+// Oldest on the left. `time` is free text ("Feb 2022 - Jul 2023", "2020 to 2024"), so sort by the first date in it.
+// One it can't read counts as today.
+const start = (time: string) => Date.parse(time.split(/ - | to /)[0]) || Date.now();
+const points = [...Astro.props.points].sort((a, b) => start(a.time) - start(b.time));
+
+// One column per bend, plus one so the last entry has room. Entries take turns above and below the line.
+const columns = points.length + 1;
+const bends = Array.from({ length: columns }, (_, i) => `C${i + 0.5} ${i % 2} ${i + 0.5} ${(i + 1) % 2} ${i + 1} ${(i + 1) % 2}`);
+---
+
+<!-- Where it doesn't fit it scrolls sideways, edge to edge. dir="rtl" makes it open at the newest end. -->
+<div dir="rtl" class="overflow-x-auto -mx-4 md:-mx-36" tabindex="0" role="region" aria-label="Timeline, oldest first">
+  <!-- The side padding is on this box, not the one above, because Safari drops it there and the oldest entry would touch the screen edge. -->
+  <div dir="ltr" class="grid auto-cols-[minmax(6.75rem,1fr)] w-min min-w-full px-4 md:px-36">
+    <svg
+      viewBox={`0 0 ${columns} 1`}
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      class="relative left-1.5 w-full h-20 overflow-visible text-gray-700"
+      style={`grid-area: 2 / 1 / auto / span ${columns}`}>
+      <linearGradient id="timeline-fade" gradientUnits="userSpaceOnUse" x2={columns}>
+        <stop offset="0.8" stop-color="currentColor"></stop>
+        <stop offset="1" stop-color="currentColor" stop-opacity="0"></stop>
+      </linearGradient>
+      <path d={`M0 0${bends.join("")}`} fill="none" stroke="url(#timeline-fade)" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+    </svg>
+    {
+      points.map(({ title, time, text }, i) => (
+        <div
+          style={`grid-area: ${i % 2 ? 3 : 1} / ${i + 1} / auto / span 2`}
+          class:list={[
+            "relative pr-3 before:absolute before:left-0 before:w-3 before:h-3 before:rounded-full before:bg-indigo-400",
+            i % 2 ? "pt-5 before:top-0 before:-translate-y-1/2" : "self-end pb-5 before:bottom-0 before:translate-y-1/2",
+          ]}>
+          <time class="text-gray-500 text-xs">{time}</time>
+          <h3 class="font-semibold leading-snug mt-1 text-balance">{title}</h3>
+          <p class="font-light text-sm mt-1 text-pretty">{text}</p>
+        </div>
+      ))
+    }
+  </div>
+</div>

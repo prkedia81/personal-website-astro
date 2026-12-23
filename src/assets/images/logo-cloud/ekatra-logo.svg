@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 20 60 60" width="512" height="512">
+  <defs>
+    <mask id="cutout">
+      <rect width="100" height="100" fill="white"/>
+      <path d="M 85 34 L 40 40 L 40 60 L 85 66" 
+            fill="none" stroke="black" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/>
+    </mask>
+  </defs>
+  <rect x="20" y="20" width="60" height="60" fill="#D4684A" rx="2" mask="url(#cutout)"/>
+</svg>

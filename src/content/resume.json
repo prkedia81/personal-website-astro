@@ -3,42 +3,49 @@
     "id": "8",
     "title": "Bain & Company, Junior Consultant",
     "time": "July 2026 - Present",
-    "description": "Consultant in Bain's Bengaluru office, after a pre-placement offer from my 2025 summer internship."
+    "description": "Consultant in Bain's Bengaluru office, after a pre-placement offer from my 2025 summer internship.",
+    "short": "In Bain's Bengaluru office, after a pre-placement offer from my 2025 summer internship."
   },
   {
     "id": "7",
     "title": "MBA at IIM Calcutta",
     "time": "2024 to 2026",
-    "description": "Completed my MBA with a thesis on 'Structural Market Fit in Indian FinTech' & a newfound love for strategy."
+    "description": "Completed my MBA with a thesis on 'Structural Market Fit in Indian FinTech' & a newfound love for strategy.",
+    "short": "Thesis on 'Structural Market Fit in Indian FinTech', and a newfound love for strategy."
   },
   {
     "id": "6",
     "title": "Bain & Company, Summer Associate",
     "time": "April 2025 - May 2025",
-    "description": "Worked with a leading 2W auto OEM to drive EV growth and boost rural dealership performance in Gujarat. Received a pre-placement offer."
+    "description": "Worked with a leading 2W auto OEM to drive EV growth and boost rural dealership performance in Gujarat. Received a pre-placement offer.",
+    "short": "Worked on EV growth and rural dealerships in Gujarat for a leading 2W auto OEM."
   },
   {
     "id": "4",
     "title": "Writee AI, Co-founder",
     "time": "Feb 2022 - Jul 2023",
-    "description": "Co-founded Writee AI and led product development, legal compliance and the search for product-market fit. Writee drew 2,500+ sign-ups from 120+ countries, and a US company acquired it in 2023, a 10x return for the founders."
+    "description": "Co-founded Writee AI and led product development, legal compliance and the search for product-market fit. Writee drew 2,500+ sign-ups from 120+ countries, and a US company acquired it in 2023, a 10x return for the founders.",
+    "short": "Led product and the search for product-market fit. A US company acquired it in 2023, a 10x return for the founders."
   },
   {
     "id": "3",
     "title": "B.E. Chemical Engineering, Jadavpur University",
     "time": "2020 to 2024",
-    "description": "Completed my Bachelor of Engineering in Chemical Engineering. Led JU's E-Cell, organised my department's 100-year anniversary celebration and helped launch JU's own incubation centre, which incubated 4 startups."
+    "description": "Completed my Bachelor of Engineering in Chemical Engineering. Led JU's E-Cell, organised my department's 100-year anniversary celebration and helped launch JU's own incubation centre, which incubated 4 startups.",
+    "short": "Led JU's E-Cell and helped launch the university's own incubation centre."
   },
   {
     "id": "2",
     "title": "Bombay Stock Exchange",
     "time": "May 2022 - July 2022",
-    "description": "Worked on analysing and generating insights from Mutual Fund Distribution data in Eastern India. Developed and implemented the MIS-Reporting system to improve productivity and boost conversion."
+    "description": "Worked on analysing and generating insights from Mutual Fund Distribution data in Eastern India. Developed and implemented the MIS-Reporting system to improve productivity and boost conversion.",
+    "short": "Analysed mutual fund distribution data in Eastern India and built the MIS reporting system."
   },
   {
     "id": "1",
     "title": "Bokaro Steel Plant",
-    "time": "Dec 2022 - Dec 2022",
-    "description": "Completed intensive vocational training program at Bokaro Steel Plant, acquiring comprehensive knowledge and practical skills in steel production processes, machinery operation, and quality control measures."
+    "time": "Dec 2022",
+    "description": "Completed intensive vocational training program at Bokaro Steel Plant, acquiring comprehensive knowledge and practical skills in steel production processes, machinery operation, and quality control measures.",
+    "short": "Vocational training in steel production, machinery operation and quality control."
   }
 ]

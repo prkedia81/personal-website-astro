@@ -1,0 +1,137 @@
+# The About page. Edit text here; the page rebuilds from it.
+# Two parts live elsewhere, so they are only ever written once:
+# - Intro paragraphs: about.md (longBio)
+# - Professional experience: resume.json. The timeline shows `short`; `description` only goes to llms-full.txt.
+
+tagline: "I keep finding things only the well-funded can afford, and building the version everyone else can use."
+
+# Section names. The page menu and the headings both use these.
+sections:
+  intro: Intro
+  work: Things I've worked on
+  experience: Professional experience
+  outside: Outside work
+  contact: Get in touch
+
+# The cards. Three per area fills a row. Each name appears once across all of them.
+# - `project:` is a file name in src/content/projects (no .md). The card takes its link and picture from there.
+# - Without a project: `href:` is the link, and the picture is either
+#   `image:` (fills the frame) or `logo:` (shown whole on white). Paths start from this file.
+#   Leave the picture out and the card is just text.
+# - `time:` is optional and shows before the tags.
+# - `tags:` at most two, from SECTORS in src/content.config.ts.
+# - `line:` is optional: one sentence under the area's name.
+areas:
+  - name: Technical
+    proofs:
+      - title: A.R.T
+        text: Working goal-line prototype on two cameras and a laptop, built with the Indian Football Association. Covered by national press.
+        project: art
+        tags: [Sports]
+      - title: JUFinance
+        text: Co-wrote an open-source Python package for Indian market data, with about 400 downloads a month.
+        project: jufinance
+        tags: [Fintech, Developer tools]
+      - title: Notion Blogs
+        text: Turns a Notion workspace into a blog. An npm package with about 300 downloads a month, plus NotoStack, a hosted version.
+        project: notion-blogs
+        tags: [Developer tools]
+  - name: Commercial
+    proofs:
+      - title: Writee AI
+        text: AI writing tool with 15,000+ visitors from 120+ countries, sold to a US company after 16 months.
+        href: /writee-ai/
+        logo: ../assets/images/logo-cloud/writee-logo.png
+        tags: [Consumer AI]
+      - title: Manuscript AI
+        text: $19 AI review of non-fiction books, with a human review above it. 250+ manuscripts analysed for authors in 20+ countries.
+        project: manuscript-ai
+        tags: [Consumer AI, Publishing]
+      - title: Ekatra
+        text: AI-native family office for India's mass-affluent households. Took on first clients, wound down in 2026.
+        href: https://www.joinekatra.com
+        logo: ../assets/images/logo-cloud/ekatra-logo.svg
+        tags: [Fintech, Consumer AI]
+  - name: Strategy
+    proofs:
+      - title: Bain & Company
+        text: Go-to-market, M&A theses and enterprise AI across pharma, medtech and real estate. Before that, EV market share and rural dealerships for a two-wheeler maker.
+        logo: ../assets/images/logo-cloud/bain-logo.png
+        tags: [Pharma & medtech, Real estate]
+      - title: Bombay Stock Exchange
+        text: Market model for mutual fund distributors, a client reporting system and a tick-size proposal.
+        href: /blog/how-i-grew-bse-market-share-by-10-points/
+        logo: ../assets/images/logo-cloud/bse-logo.png
+        tags: [Fintech]
+  - name: Venture
+    proofs:
+      - title: A Structural Thesis on Indian FinTech in 2026
+        text: Product-market fit decides adoption; regulation decides who keeps the margin.
+        href: /blog/fintech-thesis-2026/
+        image: ../assets/images/fintech-thesis.jpeg
+        tags: [Fintech]
+      - title: Primer on AI in early-stage VC
+        text: The deal workflow, and where AI helps in it.
+        href: /blog/primer-on-the-use-of-ai-in-early-stage-venture-capital/
+        image: ../assets/images/ai-in-vc.webp
+        tags: [Venture]
+      - title: Jadavpur University Incubation Centre
+        text: Helped launch it, and screened 1,000+ applicants for seed grants.
+        logo: ../assets/images/logo-cloud/ju-logo-sdasda.png
+        tags: [Venture]
+  # No pictures here, just a line each.
+  - name: Everything else
+    proofs:
+      - title: Aggregate Terminal
+        text: Affordable market data for Indian investors. My first full project.
+        time: 2021
+        href: /aggregate-terminal/
+        tags: [Fintech]
+      - title: Calcutta Football League
+        text: The league's management system.
+        time: 2024
+        tags: [Sports]
+      - title: Ektosa
+        text: Open-source software as a managed service.
+        time: 2024 to 2025
+        tags: [Developer tools]
+      - title: SFE India
+        text: The conference website.
+        time: 2026
+      - title: Structural Market Fit
+        text: My MBA thesis on Indian fintech, and its deck.
+        time: 2026
+        href: https://dub.sh/smf-deck
+        tags: [Fintech]
+      - title: Blog
+        text: Essays on Indian fintech, consumer AI, venture capital and building startups.
+        time: 2023 to now
+        href: /blogs/
+
+# The two panels at the bottom. `href:` is optional.
+outside:
+  - title: Singing
+    text: About 20 years of Hindustani classical vocal training, a Bachelor of Music course, and 25+ performances to 5,000+ people.
+  - title: Film
+    text: "Directed and shot five short films. Two are on this site: Service above Self and Rony - The Virtual Friend."
+    href: /film-making/
+  - title: Photography
+    text: Exhibited at the Kolkata International Photography Festival.
+    href: /photography/
+  - title: FlirtAid
+    text: Campus dating app built with two friends. Launched with a podcast and free photoshoots, and ran from November 2021 to January 2022.
+    href: /flirtaid/
+
+contact:
+  - title: LinkedIn
+    text: prannay-kedia
+    href: https://www.linkedin.com/in/prannay-kedia/
+  - title: GitHub
+    text: prkedia81
+    href: https://github.com/prkedia81
+  - title: X
+    text: "@prannaykedia"
+    href: https://x.com/prannaykedia
+  - title: Email
+    text: hi@prannaykedia.com
+    href: mailto:hi@prannaykedia.com

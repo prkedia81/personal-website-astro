@@ -1,34 +1,53 @@
 ---
+// Text: src/content/about-page.yaml, plus about.md (intro) and resume.json (experience).
 import Layout from "../layouts/Layout.astro";
+import CurvedTimeline from "../components/CurvedTimeline.astro";
 import PageHeading from "../components/PageHeading.astro";
-import ResumePoint from "../components/ResumePoint.astro";
+import ProofCard from "../components/ProofCard.astro";
+import SectionHeading from "../components/SectionHeading.astro";
 import { Image } from "astro:assets";
 import myImage from "../assets/images/me-pic.jpg";
-import { getCollection } from "astro:content";
-import ongoingProjects from "../content/ongoing-projects.json";
+import { getCollection, type CollectionEntry } from "astro:content";
+import { SECTORS } from "../content.config";
 
 export const prerender = true;
 
 const siteUrl = "https://prannaykedia.com";
 const aboutUrl = new URL(Astro.url.pathname, siteUrl).href;
 
-const resumePoints = await getCollection("resume");
-const aboutData = await getCollection("about");
-const about = aboutData[0].data;
-
-const sections = [
-  { heading: "My Resume", subheading: "at a glance", points: resumePoints.map((p) => p.data) },
-  { heading: "Ongoing Projects", subheading: "building now", points: ongoingProjects },
-];
-
 const profilePageSchema = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   url: aboutUrl,
   name: "About Prannay Kedia",
-  dateModified: "2026-12-22",
+  dateModified: "2026-12-23",
   mainEntity: { "@id": "https://prannaykedia.com/#person" },
 };
+
+const about = (await getCollection("about"))[0].data;
+const page = (await getCollection("aboutPage"))[0].data;
+const resume = await getCollection("resume");
+const projects = Object.fromEntries((await getCollection("projects")).map((p) => [p.id, p.data]));
+
+type Proof = CollectionEntry<"aboutPage">["data"]["areas"][number]["proofs"][number];
+
+// `project:` brings its own link and picture; `href:`, `image:` and `logo:` win over them.
+const cardOf = ({ title, text, time, tags, project, href, image, logo }: Proof) => {
+  const entry = project && projects[project.id];
+  // Astro lets an unknown `project:` through and the card would just lose its link, so stop the build here.
+  if (project && !entry) throw new Error(`about-page.yaml: no project "${project.id}" in src/content/projects`);
+  return { title, text, time, tags, href: href ?? entry?.link, picture: logo ?? image ?? entry?.cardImage, isLogo: !!logo };
+};
+
+const areas = page.areas.map((area) => ({ ...area, cards: area.proofs.map(cardOf) }));
+const cards = areas.flatMap((area) => area.cards);
+const tagCounts = SECTORS.map((t) => [t, cards.filter((c) => c.tags.includes(t)).length] as const).filter(([, n]) => n);
+
+// Same look as the filter on the blog page.
+const filterClass =
+  "px-3 py-1 rounded-md text-xs font-normal transition-colors duration-150 text-gray-600 hover:text-gray-800 hover:bg-gray-50 aria-pressed:text-indigo-600 aria-pressed:bg-indigo-50";
+
+const linkClass = "hover:text-indigo-900 underline decoration-indigo-400 underline-offset-4";
 ---
 
 <Layout
@@ -40,62 +59,118 @@ const profilePageSchema = {
     <h1>About Me</h1>
   </PageHeading>
 
-  <main class="mt-12 md:px-16">
-    <div class="flex flex-row gap-12 items-center">
-      <div class="hidden md:block">
-        <Image
-          width={2000}
-          height={4000}
-          loading="lazy"
-          quality="high"
-          src={myImage}
-          alt="Prannay Kedia picture"
-          class="w-full h-full"
-        />
-      </div>
-      <div class="flex flex-col px-4 md:px-0 gap-8">
-        <Fragment
-          set:html={about.longBio
-            .split("\n\n")
-            .map((p) => `<p>${p}</p>`)
-            .join("")}
-        />
-      </div>
-    </div>
+  <nav aria-label="On this page" class="sticky top-0 z-10 bg-background/90 backdrop-blur mt-8 border-y border-gray-200">
+    <ul class="flex gap-6 md:gap-10 justify-start md:justify-center overflow-x-auto px-6 py-3 text-sm font-semibold whitespace-nowrap">
+      {Object.entries(page.sections).map(([id, name]) => <li><a href={`#${id}`} class="hover:text-indigo-900">{name}</a></li>)}
+    </ul>
+  </nav>
 
-    {
-      sections.map((section) => (
-        <div class="pt-12 px-12">
-          <div class="day-1 container max-w-5xl md:px-4 pt-12 mx-auto">
-            <div class="grid md:gap-28 md:mx-4 grid-cols-1 md:grid-cols-5">
-              <div class="md:col-span-2">
-                <div
-                  class="text-center sm:text-left mb-14 before:block before:w-24 before:h-3 before:mb-5 before:rounded-md before:mx-auto sm:before:mx-0 before:bg-indigo-400">
-                  <h2 class="text-3xl font-semibold">{section.heading}</h2>
-                  <span class="text-sm font-bold tracking-wider uppercase"
-                    >{section.subheading}</span
-                  >
-                </div>
-              </div>
-              <div class="relative md:px-4 space-y-6 md:col-span-3">
-                <div
-                  class="col-span-12 space-y-12 relative px-4 sm:col-span-8 sm:space-y-8 sm:before:absolute sm:before:top-2 sm:before:bottom-0 sm:before:w-0.5 sm:before:-left-3 before:bg-gray-700">
-                  {
-                    section.points.map((point) => (
-                      <ResumePoint
-                        title={point.title}
-                        time={point.time}
-                        description={point.description}
-                        link={"link" in point ? point.link : undefined}
-                      />
-                    ))
-                  }
-                </div>
-              </div>
+  <main class="md:px-16">
+    <section id="intro" class="scroll-mt-16 mt-12">
+      <p class="px-4 md:px-0 max-w-4xl mx-auto text-center text-2xl md:text-3xl font-bold leading-snug mb-12">
+        {page.tagline}
+      </p>
+      <div class="flex flex-row gap-12 items-center">
+        <div class="hidden md:block">
+          <Image width={2000} height={4000} loading="lazy" quality="high" src={myImage} alt="Prannay Kedia picture" class="w-full h-full" />
+        </div>
+        <div class="flex flex-col px-4 md:px-0 gap-8">
+          {about.longBio.split("\n\n").map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="scroll-mt-16 pt-12 px-4 md:px-12">
+      <div class="container max-w-5xl md:px-4 pt-12 mx-auto">
+        <div class="md:mx-4">
+          <SectionHeading heading={page.sections.work}>
+            <div class="flex flex-wrap justify-center sm:justify-start gap-2 mt-5 sm:-ml-3" role="group" aria-label="Filter by sector">
+              <button data-filter="" aria-pressed="true" class={filterClass}>All</button>
+              {
+                tagCounts.map(([t, n]) => (
+                  <button data-filter={t} aria-pressed="false" class={filterClass}>
+                    {t} <span class="text-gray-500">{n}</span>
+                  </button>
+                ))
+              }
             </div>
+          </SectionHeading>
+          <div class="space-y-14">
+            {
+              areas.map((area) => (
+                <div class="xl:grid xl:grid-cols-4 xl:gap-6">
+                  <div class="mb-6 xl:mb-0">
+                    <h3 class="text-xl font-semibold">{area.name}</h3>
+                    {area.line && <p class="font-light text-sm mt-1">{area.line}</p>}
+                  </div>
+                  <ul class="xl:col-span-3 grid lg:grid-cols-3 gap-6">
+                    {area.cards.map((card, i) => (
+                      // With two cards the first takes the spare column, so every row ends flush.
+                      <li
+                        data-tags={card.tags.join("|")}
+                        class:list={["transition-opacity duration-150", i === 0 && area.cards.length === 2 && "lg:col-span-2"]}>
+                        <ProofCard {...card} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
           </div>
         </div>
-      ))
-    }
+      </div>
+    </section>
+
+    <section id="experience" class="scroll-mt-16 pt-12 px-4 md:px-12">
+      <div class="container max-w-5xl md:px-4 pt-12 mx-auto">
+        <div class="md:mx-4">
+          <SectionHeading heading={page.sections.experience} subheading="at a glance" />
+          <CurvedTimeline points={resume.map(({ data }) => ({ ...data, text: data.short ?? data.description }))} />
+        </div>
+      </div>
+    </section>
+
+    <section class="pt-12 px-4 md:px-12">
+      <div class="container max-w-5xl md:px-4 pt-12 mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-y-24 md:mx-4">
+          {
+            [
+              { id: "outside", heading: page.sections.outside, items: page.outside },
+              { id: "contact", heading: page.sections.contact, items: page.contact },
+            ].map((panel) => (
+              <div id={panel.id} class="scroll-mt-28 md:first:pr-14 md:last:pl-14 md:last:border-l border-black">
+                <SectionHeading heading={panel.heading} />
+                <ul class="space-y-8">
+                  {panel.items.map((item) => (
+                    <li>
+                      <h3 class="text-xl font-semibold tracking-wide">
+                        {item.href ? <a href={item.href} class={linkClass}>{item.title}</a> : item.title}
+                      </h3>
+                      <p class="mt-1">{item.text}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
   </main>
 </Layout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+    buttons.forEach((b) =>
+      b.addEventListener("click", () => {
+        const tag = b.dataset.filter!;
+        buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        // Dim rather than hide, so every line stays in the HTML and nothing jumps.
+        document.querySelectorAll<HTMLElement>("[data-tags]").forEach((el) => {
+          el.classList.toggle("opacity-25", !!tag && !el.dataset.tags!.split("|").includes(tag));
+        });
+      }),
+    );
+  });
+</script>
