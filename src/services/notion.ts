@@ -38,3 +38,8 @@ export function hostedCover(url?: string) {
     ? `https://prannaykedia.com/assets/preloaded/${new URL(url).pathname.split("/").pop()}`
     : undefined;
 }
+
+// The name BlogContent saves the pictures inside a post under. It keeps Notion's file id, because several
+// posts have an "image.png" or a "3.png" and they would overwrite each other.
+// shortcut: covers still go by file name alone; use this for them too if two covers ever share one.
+export const postImageName = (url: string) => new URL(url).pathname.split("/").slice(-2).join("-");

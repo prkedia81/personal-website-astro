@@ -3,6 +3,7 @@ import { Image } from "astro-preload/components";
 import { parseDocument } from "htmlparser2";
 import { DomHandler, DomUtils } from "htmlparser2";
 import { Element } from "domhandler";
+import { postImageName } from "../services/notion";
 
 interface Props {
   post: string | undefined | null;
@@ -75,6 +76,7 @@ if (post) {
         ) : (
           <Image
             url={images[parseInt(part)].url}
+            name={postImageName(images[parseInt(part)].url)}
             alt={images[parseInt(part)].alt}
             width={1200}
             height={630}

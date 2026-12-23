@@ -1,6 +1,6 @@
 import rss from "@astrojs/rss";
 import { getCollection } from "astro:content";
-import { getBlogById, hostedCover as cover } from "../services/notion";
+import { getBlogById, hostedCover as cover, postImageName } from "../services/notion";
 
 // Built once at deploy: full post text comes from Notion, too slow to fetch per request.
 export const prerender = true;
@@ -24,7 +24,12 @@ export async function GET(context: any) {
       description: post.data.seoDescription,
       link: `/blog/${post.data.slug}`,
       author: "hi@prannaykedia.com (Prannay Kedia)",
-      content: full?.content,
+      // Notion's picture links stop working after an hour. The post's own page saves a copy at build, so use that.
+      content: full?.content?.replace(
+        /(<img src=")([^"]*X-Amz-[^"]*)/g,
+        (_: string, img: string, url: string) =>
+          `${img}https://prannaykedia.com/assets/preloaded/${postImageName(url)}`
+      ),
       customData: cover(post.data.coverImage?.[0])
         ? `
         <enclosure url="${cover(post.data.coverImage[0])}" type="image/jpeg" />
