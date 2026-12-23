@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro-preload/components";
+import { Code } from "astro:components";
 import { parseDocument } from "htmlparser2";
 import { DomHandler, DomUtils } from "htmlparser2";
 import { Element } from "domhandler";
@@ -16,14 +17,21 @@ interface ImageData {
   attrs: Record<string, string>;
 }
 
+// Add type for code data
+interface CodeData {
+  code: string;
+  lang: string;
+}
+
 const { post } = Astro.props as Props;
-let images: ImageData[] = [];
+// Pictures and code blocks are lifted out of the post so that Astro's components can draw them
+let slots: (ImageData | CodeData)[] = [];
 let contentParts: string[] = [];
 
 if (post) {
   const document = parseDocument(post);
 
-  const extractImages = (node: Element) => {
+  const extractSlots = (node: Element) => {
     if (node.type === "tag" && node.name === "img") {
       const { src, alt, ...remainingAttrs } = node.attribs;
       const imageData: ImageData = {
@@ -32,18 +40,31 @@ if (post) {
         attrs: remainingAttrs,
       };
 
-      images.push(imageData);
-      node.attribs["data-image-index"] = `${images.length - 1}`;
-      node.name = "astro-image-placeholder";
+      slots.push(imageData);
+      node.attribs["data-slot"] = `${slots.length - 1}`;
+      node.name = "astro-placeholder";
     }
 
-    node.children?.forEach((child) => extractImages(child as Element));
+    if (node.type === "tag" && node.name === "pre") {
+      const code = node.children[0] as Element;
+      const lang = code.attribs.class.replace("language-", "").replace("plain-text", "plaintext");
+      node.attribs["data-language"] = lang;
+      // Syntax colours only take plain text, so code with bold or links added in Notion keeps those instead
+      if (code.children.every((child) => child.type === "text")) {
+        slots.push({ code: DomUtils.textContent(code), lang });
+        node.attribs["data-slot"] = `${slots.length - 1}`;
+        node.name = "astro-placeholder";
+        node.children = [];
+      }
+    }
+
+    node.children?.forEach((child) => extractSlots(child as Element));
   };
 
-  document.children.forEach((child) => extractImages(child as Element));
+  document.children.forEach((child) => extractSlots(child as Element));
   const transformedHtml = DomUtils.getOuterHTML(document);
   contentParts = transformedHtml.split(
-    /<astro-image-placeholder[^>]*data-image-index="(\d+)"[^>]*>/
+    /<astro-placeholder[^>]*data-slot="(\d+)"[^>]*>/
   );
 }
 ---
@@ -70,20 +91,22 @@ if (post) {
           md:prose-lg lg:prose-xl
           prose-img:rounded-lg prose-img:w-[75%] prose-img:mx-auto prose-img:h-auto">
     {
-      contentParts.map((part, index) =>
-        index % 2 === 0 ? (
-          <Fragment set:html={part} />
+      contentParts.map((part, index) => {
+        if (index % 2 === 0) return <Fragment set:html={part} />;
+        const slot = slots[parseInt(part)];
+        return "code" in slot ? (
+          <Code code={slot.code} lang={slot.lang as any} theme="css-variables" />
         ) : (
           <Image
-            url={images[parseInt(part)].url}
-            name={postImageName(images[parseInt(part)].url)}
-            alt={images[parseInt(part)].alt}
+            url={slot.url}
+            name={postImageName(slot.url)}
+            alt={slot.alt}
             width={1200}
             height={630}
-            {...images[parseInt(part)].attrs}
+            {...slot.attrs}
           />
-        )
-      )
+        );
+      })
     }
   </div>
 </div>
@@ -136,38 +159,152 @@ if (post) {
     display: none;
   }
 
-  /* Code blocks: a light box like the rest of the page, not the theme's dark one. Long lines scroll inside it */
+  /* Code blocks: the same ink as the code on the cover pictures. Tokens without a colour here use the foreground */
   .blog .notion-code {
+    --astro-code-background: #1f1d1e;
+    --astro-code-foreground: #f3efe6;
+    --astro-code-token-keyword: #a5b4fc;
+    --astro-code-token-function: #d3d9ff;
+    --astro-code-token-string: #ffcf97;
+    --astro-code-token-string-expression: #ffcf97;
+    --astro-code-token-constant: #ffcf97;
+    --astro-code-token-comment: #9a928c;
+    position: relative;
     max-width: none;
     align-items: stretch;
+    overflow: visible; /* a figure clips, which would cut off the focus ring */
   }
 
   .blog pre {
-    border: 1px solid #e5e7eb;
-    background-color: rgb(249 250 251);
-    color: #1f2937;
+    padding: 3rem 1.25rem 1.25rem;
+    border-radius: 0.375rem;
+    background-color: var(--astro-code-background);
+    color: var(--astro-code-foreground);
+    font-size: 0.875rem;
     line-height: 1.5rem;
+    scrollbar-width: thin;
+    scrollbar-color: #6b645e transparent;
   }
 
   .blog pre code {
     padding: 0;
+    background: none;
   }
 
-  /* Toggles: the arrow hangs on the left, and the title and content line up */
+  /* Lets a long line scroll inside its block instead of widening the callout around it */
+  .blog .notion-callout-content {
+    min-width: 0;
+  }
+
+  /* The language, which stays put while long lines scroll */
+  .blog pre::before {
+    content: attr(data-language);
+    position: absolute;
+    top: 1rem;
+    left: 1.25rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--astro-code-token-comment);
+  }
+
+  .blog pre[data-language="plaintext"] {
+    padding-top: 1.25rem;
+  }
+
+  .blog pre[data-language="plaintext"]::before {
+    content: none;
+  }
+
+  /* Toggles: the title and the content line up, with the arrow on their left */
   .blog .notion-toggle {
-    margin: 1rem 0;
-    padding-left: 1.25rem;
+    padding-left: 1.75rem;
   }
 
-  .blog .notion-toggle summary {
-    list-style-position: outside;
+  /* Each one is a row between two thin lines, unless it sits in a list or in another toggle */
+  .blog .prose > .notion-toggle {
+    margin-top: -1px;
+    border: solid #e5e7eb;
+    border-width: 1px 0;
+  }
+
+  .blog .prose > .notion-toggle[open] {
+    padding-bottom: 1.25rem;
+  }
+
+  /* Toggle headings keep the look of a heading */
+  .blog .prose > .notion-toggle:has(> summary > .notion-heading) {
+    margin: 1.25rem 0;
+    border: 0;
+  }
+
+  .blog summary {
+    display: block;
+    position: relative;
+    margin-left: -1.75rem;
+    padding: 0.75rem 0 0.75rem 1.75rem;
     font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 500;
+    color: #111827;
     cursor: pointer;
+    transition: color 200ms;
   }
 
-  /* Keeps a toggle heading on the same line as its arrow */
-  .blog .notion-toggle summary > * {
+  .blog summary:hover {
+    color: #4338ca;
+  }
+
+  .blog summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* The arrow from the "Learn more" links */
+  .blog summary::before {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    left: 0;
+    width: 1rem;
+    height: 1rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E");
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .blog summary::before {
+      transition: transform 200ms;
+    }
+  }
+
+  .blog [open] > summary::before {
+    transform: rotate(90deg);
+  }
+
+  .blog summary > .notion-heading {
     display: inline;
+    color: inherit;
+  }
+
+  .blog summary:has(> .notion-heading)::before {
+    top: 1.25rem;
+  }
+
+  .blog summary + * {
+    margin-top: 0;
+  }
+
+  .blog .notion-toggle > :last-child {
+    margin-bottom: 0;
+  }
+
+  .blog pre a,
+  .blog pre strong,
+  .blog summary strong {
+    color: inherit;
+  }
+
+  .blog pre:focus-visible,
+  .blog summary:focus-visible {
+    outline: 2px solid #6366f1;
   }
 
   /* Callouts */
