@@ -112,13 +112,22 @@ if (post) {
 </div>
 
 <style is:inline>
-  /* Code blocks */
-  .blog code {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-    border-radius: 0.375rem;
-    background-color: rgb(249 250 251);
-    padding: 0.75rem;
+  /* Code inside a sentence. Code that wraps gets a whole box on each line */
+  .blog :not(pre) > code {
+    font-size: 0.875em;
+    line-height: 1;
+    font-weight: 500;
+    border-radius: 0.25rem;
+    background-color: rgb(31 29 30 / 0.07);
+    padding: 0.125rem 0.375rem;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  /* The box is enough; without this, prose adds backticks */
+  .blog :not(pre) > code::before,
+  .blog :not(pre) > code::after {
+    content: none;
   }
 
   /* Figures */
@@ -186,9 +195,9 @@ if (post) {
     scrollbar-color: #6b645e transparent;
   }
 
+  /* prose shrinks code on wide screens */
   .blog pre code {
-    padding: 0;
-    background: none;
+    font-size: inherit;
   }
 
   /* Lets a long line scroll inside its block instead of widening the callout around it */
