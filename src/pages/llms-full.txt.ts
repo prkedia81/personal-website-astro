@@ -21,7 +21,7 @@ function toText(html: string): string {
     .replace(/\{"\s*"\}/g, " ")
     .replace(/<h([1-6])[^>]*>/gi, (_, n) => "\n\n" + "#".repeat(+n) + " ")
     .replace(/<li[^>]*>/gi, "\n- ")
-    .replace(/<br\s*\/?>|<\/(p|div|h[1-6]|ul|ol|blockquote|figure)>/gi, "\n\n")
+    .replace(/<br\s*\/?>|<\/(p|div|h[1-6]|ul|ol|blockquote|figure|summary)>/gi, "\n\n")
     .replace(/<[^>]+>/g, "")
     .replace(/&#(x?)([0-9a-f]+);/gi, (_, x, n) => String.fromCodePoint(parseInt(n, x ? 16 : 10)))
     .replace(/&nbsp;/g, " ")
