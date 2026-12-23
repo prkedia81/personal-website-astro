@@ -5,6 +5,7 @@ import BlogsEmptyState from "../components/BlogsEmptyState.astro";
 import AllBlogs from "../components/AllBlogs.astro";
 import CollectionPageSchema from "../components/CollectionPageSchema.astro";
 import { getCollection } from "astro:content";
+import { hostedCover } from "../services/notion";
 export const prerender = true;
 
 const siteUrl = "https://prannaykedia.com";
@@ -22,7 +23,7 @@ const collectionItems = sortedPosts.map((post) => ({
   name: post.data.title,
   url: `${siteUrl}/blog/${post.data.slug}`,
   description: post.data.seoDescription || post.data.title,
-  image: post.data.coverImage?.[0],
+  image: hostedCover(post.data.coverImage?.[0]),
 }));
 ---
 
