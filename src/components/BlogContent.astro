@@ -121,6 +121,21 @@ if (post) {
     font-weight: 300;
   }
 
+  /* Embeds: full width, unlike the figure rule above, which fits a picture's size */
+  .blog .notion-embed {
+    max-width: none;
+  }
+
+  .blog .notion-embed-container,
+  .blog .notion-embed iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .blog .notion-embed-source {
+    display: none;
+  }
+
   /* Callouts */
   .blog .notion-callout {
     margin: 1.5rem 0 2rem;
@@ -147,6 +162,12 @@ if (post) {
     line-height: 1.25;
     font-weight: 500;
     color: #1f2937;
+  }
+
+  /* Posts bring their own quotation marks; without this, prose adds a second pair */
+  .blog blockquote p::before,
+  .blog blockquote p::after {
+    content: none;
   }
 
   /* Tables */
