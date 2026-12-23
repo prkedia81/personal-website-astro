@@ -38,3 +38,6 @@ const attrs = partytown ? { type: "text/partytown" } : {};
     y.parentNode.insertBefore(t, y);
   })(window, document, "clarity", "script", "k05ahskwsz");
 </script>
+
+<!-- Vercel Web Analytics: the file only exists on Vercel -->
+{import.meta.env.PROD && <script is:inline defer src="/_vercel/insights/script.js" />}

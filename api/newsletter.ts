@@ -1,8 +1,13 @@
-import type { APIRoute } from "astro";
-import addRowToSheet from "../../services/spreadsheet";
-import sendMail from "../../services/emailer";
+import addRowToSheet from "../src/services/spreadsheet.js";
+import sendMail from "../src/services/emailer.js";
 
-export const POST: APIRoute = async ({ request }) => {
+export async function POST(request: Request) {
+  // Refuse forms posted from other websites.
+  const from = request.headers.get("origin")?.replace(/^https?:\/\//, "");
+  if (from !== request.headers.get("host")) {
+    return new Response("Cross-site POST form submissions are forbidden", { status: 403 });
+  }
+
   const data = await request.formData();
   const email = data.get("email") as string;
 
@@ -28,4 +33,4 @@ export const POST: APIRoute = async ({ request }) => {
       status: 200,
     }
   );
-};
+}

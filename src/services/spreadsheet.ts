@@ -20,13 +20,13 @@ export default async function addRowToSheet(
   sheetName: "contact-me" | "newsletter"
 ) {
   const serviceAccountAuth = new JWT({
-    email: import.meta.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
-    key: import.meta.env.GOOGLE_PRIVATE_KEY,
+    email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
+    key: process.env.GOOGLE_PRIVATE_KEY,
     scopes: ["https://www.googleapis.com/auth/spreadsheets"],
   });
 
   const doc = new GoogleSpreadsheet(
-    import.meta.env.GOOGLE_SHEET_ID,
+    process.env.GOOGLE_SHEET_ID!,
     serviceAccountAuth
   );
 
